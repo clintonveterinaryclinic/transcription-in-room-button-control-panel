@@ -95,14 +95,6 @@ BCM GPIO numbers, from `PINS` in `src/transcription_in_room_button_control_panel
 `scribe_test.py` uses the same pins, so don't run it at the same time.
 
 ## Building
-### On GitHub
-The **Build** workflow makes the file for x86 and for ARM (64-bit Raspberry Pi OS), after every push to `main` and for every pull request. Changes to only `.md` files don't start it. It also runs the tests, and checks that the finished file starts and connects. To start it by hand, open **Actions** → **Build** → **Run workflow**.
-
-To get a file, open the run and download `transcription-in-room-button-control-panel-aarch64` under **Artifacts**. The zip also has the `deploy` directory and the `Makefile`. GitHub deletes them after 90 days. Then see [Installing it as a service](#installing-it-as-a-service).
-
-The workflow doesn't download `local-dev`. It uses a copy of the few protos that the control panel needs, in `.github/local-dev`. After updating `local-dev`, run `make copy-protos` and commit the changes together. If you forget it, the workflow fails and says so. Everything else still uses `local-dev`.
-
-### On your own computer
 ```
 make build
 ```
@@ -121,7 +113,7 @@ python tool/check_build.py
 ```
 
 ## Installing it as a service
-If it was built somewhere else, copy the `dist` and `deploy` directories and the `Makefile` to the Raspberry Pi. If the zip from GitHub was used, also run `chmod +x dist/*`. Then run this from the directory that has them:
+If it was built somewhere else, copy the `dist` and `deploy` directories and the `Makefile` to the Raspberry Pi. Then run this from the directory that has them:
 ```
 sudo apt install make
 sudo make install

@@ -14,7 +14,7 @@ NAME := transcription-in-room-button-control-panel
 # The service looks for its settings here
 ENV_FILE := $(DESTDIR)/etc/transcription/$(NAME).env
 
-.PHONY: build install uninstall proto copy-protos run list-rooms test help
+.PHONY: build install uninstall proto run list-rooms test help
 
 build: | local-dev/proto ## Build dist/transcription-in-room-button-control-panel, for this kind of computer. Only needs Docker.
 	docker build --target binary --output dist .
@@ -46,9 +46,6 @@ endif
 
 proto: | local-dev/proto ## Generate the Python code for the protos
 	$(PYTHON) tool/apply_proto.py
-
-copy-protos: | local-dev/proto ## Copy the protos for the build on GitHub, after updating local-dev
-	$(PYTHON) tool/copy_protos.py
 
 run: | .env ## Start the control panel with the settings in .env
 	@$(RUN)
