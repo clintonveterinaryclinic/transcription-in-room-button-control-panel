@@ -1,0 +1,13 @@
+{
+  "python.testing.pytestEnabled": true,
+  "[proto]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false
+  },
+  "protobuf.indentSize": 2,
+  "protobuf.useTabIndent": false,
+  "protobuf.includes": [
+    "${workspaceFolder}/local-dev/proto"
+  ]
+}

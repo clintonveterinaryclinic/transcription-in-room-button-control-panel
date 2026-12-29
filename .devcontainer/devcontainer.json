@@ -1,0 +1,24 @@
+{
+    "name": "transcription-in-room-button-control-panel",
+    "image": "mcr.microsoft.com/devcontainers/python:3.13-trixie",
+    "initializeCommand": "docker network create cvc || exit 0",
+    "runArgs": [
+        "--network=cvc",
+        "--name=transcription-in-room-button-control-panel"
+    ],
+    "features": {
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1.11.0": {}
+    },
+    "postStartCommand": "./.devcontainer/start.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python@2026.14.0",
+                "ms-python.debugpy@2026.6.0",
+                "ms-azuretools.vscode-containers@2.5.2",
+                "drblury.protobuf-vsc@1.6.15",
+                "nicolasvuillamy.vscode-groovy-lint@4.2.1"
+            ]
+        }
+    }
+}

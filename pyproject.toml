@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transcription-in-room-button-control-panel"
+version = "0.1.0"
+description = "The buttons and lights in the exam rooms, for recording with the transcription server"
+# Raspberry Pi OS trixie has 3.13
+requires-python = ">=3.13"
+# Everything in here needs wheels for x86_64 and aarch64, so nothing has to be
+# compiled. lgpio doesn't have them, see "Libraries" in README.md.
+dependencies = [
+    "gpiozero==2.0.1.post3",
+    "grpcio==1.86.1",
+    "protobuf>=6",
+]
+
+[project.optional-dependencies]
+dev = [
+    # Has protoc in it. Keep it the same version as grpcio.
+    "grpcio-tools==1.86.1",
+    "pytest==9.2.0",
+]
+build = [
+    "grpcio-tools==1.86.1",
+    "pyinstaller==6.22.3",
+]
+
+[project.scripts]
+transcription-in-room-button-control-panel = "transcription_in_room_button_control_panel.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

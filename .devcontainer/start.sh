@@ -1,0 +1,14 @@
+#!/bin/sh
+
+# Refresh local-dev
+echo Refreshing local-dev...
+git submodule update --init --remote --merge
+echo Done!
+
+# Add the apply alias once
+grep -q "alias apply=" /home/vscode/.bashrc || \
+  echo "alias apply='python /workspaces/transcription-in-room-button-control-panel/tool/apply_proto.py'" >> /home/vscode/.bashrc
+
+# Install the dependencies
+pip install --user -e "$(dirname "$0")/..[dev]"
+

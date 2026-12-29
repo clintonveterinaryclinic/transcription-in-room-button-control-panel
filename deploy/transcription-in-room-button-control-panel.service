@@ -1,0 +1,29 @@
+[Unit]
+Description=Transcription in-room button control panel
+Documentation=https://github.com/clintonveterinaryclinic/transcription-in-room-button-control-panel
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/transcription-in-room-button-control-panel
+EnvironmentFile=/etc/transcription/transcription-in-room-button-control-panel.env
+# Never try another library for the pins, they can't dim the lights
+Environment=GPIOZERO_PIN_FACTORY=lgpio
+# lgpio makes a file in the current directory, and doesn't work if it can't
+RuntimeDirectory=transcription-in-room-button-control-panel
+WorkingDirectory=%t/transcription-in-room-button-control-panel
+Restart=always
+RestartSec=5
+# The binary starts the real program as a second process, and passes the signal on
+KillMode=mixed
+
+# Runs as a temporary user that can't change any other files, and can only use the pins.
+# Raspberry Pi OS has the group gpio for them.
+DynamicUser=yes
+SupplementaryGroups=gpio
+DevicePolicy=closed
+DeviceAllow=char-gpiochip rw
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

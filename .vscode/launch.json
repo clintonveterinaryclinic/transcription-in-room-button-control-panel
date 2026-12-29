@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "control panel",
+      "type": "debugpy",
+      "request": "launch",
+      "preLaunchTask": "Compile Protobuf",
+      "module": "transcription_in_room_button_control_panel",
+      "envFile": "${workspaceFolder}/.env",
+      // The container doesn't have the pins, so they are simulated
+      "env": {
+        "GPIOZERO_PIN_FACTORY": "mock",
+        "GPIOZERO_MOCK_PIN_CLASS": "mockpwmpin"
+      }
+    }
+  ]
+}
